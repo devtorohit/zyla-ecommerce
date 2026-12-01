@@ -6,7 +6,6 @@ import {useAuth} from "../../../../Context/AuthContext"
 const NavAction = () => {
   const navigate = useNavigate()
   const {user} = useAuth();
-  console.log("Current User in NavAction:", user);
   return (
     <div className='nav-action'>
       {!user ? (

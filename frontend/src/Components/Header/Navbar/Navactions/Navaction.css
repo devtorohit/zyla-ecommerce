@@ -41,7 +41,7 @@
 .cart-icon-container {
   position: relative;
   display: flex;
-  align-items: centers;
+  align-items: center;
 }
 
 .cart-icon-container i {

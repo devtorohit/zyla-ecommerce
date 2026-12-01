@@ -6,10 +6,27 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>frontend</title>
+  <style>
+    #initial-loader {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      background: #fff; z-index: 9999;
+    }
+    .spin {
+      width: 40px; height: 40px; border: 5px solid rgba(230, 57, 70, 0.1);
+      border-top: 5px solid #E63946; border-radius: 50%;
+      animation: s 1s linear infinite;
+    }
+    @keyframes s { to { transform: rotate(360deg); } }
+  </style>
 </head>
 
 <body>
-  <div id="root"></div>
+  <div id="root">
+    <div id="initial-loader">
+      <div class="spin"></div>
+    </div>
+  </div>
   <script type="module" src="/src/main.jsx"></script>
 </body>
 

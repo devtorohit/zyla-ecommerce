@@ -1,17 +1,20 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import API from '../../../API/api';
 import './Login.css';
 import AuthInput from '../../../Components/Authinput/AuthInput'
-import { useNavigate , Link} from 'react-router-dom';
+import { useNavigate, Link, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../../../Context/AuthContext';
+import { toast } from 'react-toastify';
 const Login = () => {
 
   const [form, setform] = useState({ email: "", password: "" });
   const [error, seterror] = useState({});
   const [successMsg, setSuccessMsg] = useState("");
   const [loading, setloading] = useState(false);
-  const { Login } = useAuth()
-  const navigate = useNavigate()
+  const [searchparam, Setsearchparam] = useSearchParams();
+  const navigate = useNavigate();
+  const { Login } = useAuth();
+
   const validate = () => {
     const errs = {};
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -54,7 +57,14 @@ const Login = () => {
       const result = await Login(form);
       if (result.success) {
         setSuccessMsg(result.message);
-        setTimeout(() => navigate('/dashboard'), 2000);
+        setTimeout(()=>{
+          if(result.user && result.user.role === "admin"){
+            navigate("/admin/add-category")
+          }
+          else{
+            navigate("/dashboard")
+          }
+        },100);
       }
       else {
         setloading(false);
@@ -62,6 +72,33 @@ const Login = () => {
       }
     }
   }
+
+  useEffect(() => {
+    let urlchanged = false;
+
+    if (searchparam.get("logout") === "success") {
+      toast.success("Logout SuccessFully", {
+        theme: "colored",
+        position: "bottom-center"
+      })
+       searchparam.delete("logout")
+       urlchanged = true
+    }
+
+    if (searchparam.get("session") === "expired") {
+      toast.warning("Session Expired , Please Login Again", {
+        theme: "colored",
+        position: 'top-center'
+      })
+      searchparam.delete("session")
+      urlchanged = true
+    }
+   
+    if (urlchanged) {
+      Setsearchparam(searchparam, { replace: true })
+    }
+    
+  }, [searchparam, Setsearchparam])
 
   return (
     <div className="login-form-container">

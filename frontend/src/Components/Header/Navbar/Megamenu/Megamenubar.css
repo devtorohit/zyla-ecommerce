@@ -1,0 +1,101 @@
+.menu-container {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    display: flex;
+    list-style: none;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+}
+
+.nav-item-root {
+    padding: 14px 0;
+}
+
+.nav-link {
+    text-decoration: none;
+    letter-spacing: 0.3px;
+    color: var(--text-main);
+    transition: color 0.2s ease;
+    cursor: pointer;
+}
+
+.nav-link:hover,
+.active-link {
+    color: var(--brand-color);
+}
+
+.full-width-container {
+    display: none;
+    width: 100vw;
+    position: absolute;
+    box-shadow: 0px 12px 30px rgba(0, 0, 0, 0.05);
+    background: var(--surface-color, #FFFFFF);
+    padding: 35px 0;
+    z-index: 9999;
+    left: 50%;
+    border-bottom: 1px solid var(--border-color, #E5E5E5);
+    transform: translateX(-50%);
+}
+
+.menu-grid-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.mega-menu-column {
+    display: flex;
+    flex-direction: column;
+}
+
+.column-heading {
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--text-main, #262626);
+    margin: 0 0 14px 0;
+    letter-spacing: 0.8px;
+    padding-bottom: 6px;
+}
+
+.column-links-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.mega-sub-link {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.mega-sub-link:hover {
+    color: var(--brand-color, #E63946);
+    padding-left: 4px;
+}
+
+@media (min-width: 769px) {
+    /* Hover state perfectly block base styling par bind rahegi */
+    .nav-item-root:hover .full-width-container {
+        display: block !important; /* Devtools emulator ke fake mouseout signal ko bypass karega */
+    }
+}
+
+/* 3. Pure Mobile Screen (<= 768px) */
+@media (max-width: 768px) {
+    /* Mobile layouts me mouse hover handle nahi hona chahiye friction se bachne ke liye */
+    .nav-item-root:hover .full-width-container {
+        display: none;
+    }
+    
+    /* Sirf click state-driven active class hi block open karegi */
+    .full-width-container.show-dropdown {
+        display: block !important;
+    }
+}

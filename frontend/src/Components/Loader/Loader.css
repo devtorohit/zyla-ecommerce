@@ -1,0 +1,72 @@
+.loader-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  width: 100vw;
+  background-color: rgba(255, 255, 255, 0.5)
+}
+
+.loader-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;  gap: 20px;
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 5px solid rgba(230, 57, 70, 0.1);
+  border-top: 5px solid #E63946;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+/* Retry Section Styling */
+.retry-wrapper {
+  text-align: center;
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.retry-text {
+  color: var(--text-muted);
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.retry-btn {
+  background-color: var(--brand-color);
+  color: white;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.3s ease;
+}
+
+.retry-btn:hover {
+  background-color: #c12a35;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

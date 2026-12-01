@@ -1,0 +1,84 @@
+.category-modal-overlay {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 50px;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 1000;
+    animation: modalFadeIn 0.5s ease;
+}
+
+.category-modal {
+    position: relative;
+    width: min(700px, 90%);
+    max-height: 90vh;
+    overflow-y: auto;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    animation: modalSlideDown 0.35s ease;
+}
+
+.category-modal.closing {
+    animation: closeSlowDown 0.5s ease forwards;
+}
+
+.category-modal-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background: var(--bg-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 22px;
+    z-index: 2;
+    transition: all 0.2s ease;
+    animation: closeSlowDown 0.35s ease;
+}
+
+.category-modal-close:hover {
+    background: var(--brand-color);
+    color: white;
+}
+
+@keyframes modalSlideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes closeSlowDown {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateY(-40px);
+    }
+}

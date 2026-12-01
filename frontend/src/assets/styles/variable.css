@@ -15,10 +15,15 @@
   --font-heading: 'Poppins', sans-serif;
   
   /* Spacing & Borders */
-  --radius-sm: 4px
+  --radius-sm: 4px;
   --radius-md: 8px;
   --shadow-subtle: 0 4px 12px rgba(0, 0, 0, 0.05);
   --transition: all 0.3s ease;
+
+  /* toastify error or succes override class */
+  --toastify-color-error: var(--brand-color);
+  --toastify-color-success: #07bc0c;
+  --toastify-font-family: var(--font-main);
 }
 
 /* Base Reset */

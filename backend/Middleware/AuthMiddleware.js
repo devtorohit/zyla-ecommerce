@@ -25,4 +25,13 @@ const Protect = async (req, res, next) => {
     }
 }
 
-module.exports = Protect
+const isadminOnly = async (req , res , next) => {
+    if(req.user && req.user.role === "admin"){
+        next()
+    }
+    else{
+        return res.status(403).json({message:"Access Denied. Admin privileges required!"})
+    }
+}
+
+module.exports = {Protect , isadminOnly}

@@ -7,12 +7,12 @@ const setCookie = (res, accessToken, refreshToken) => {
 
     res.cookie("accessToken", accessToken, {
         ...commonoption,
-        maxAge: 15 * 60 * 1000,
+        maxAge: 15 * 60 * 1000
     })
 
-    res.cookie("refreshToken" , refreshToken , {
+    res.cookie("refreshToken", refreshToken, {
         ...commonoption,
-        maxAge:7 * 24 * 60 * 60 * 1000,
+        maxAge: 7 * 24 * 60 * 60 * 1000
     })
 };
 

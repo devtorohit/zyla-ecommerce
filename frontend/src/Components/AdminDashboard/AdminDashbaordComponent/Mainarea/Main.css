@@ -1,0 +1,11 @@
+.main-content{
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+    background-color: var(--surface-color);
+    border-radius: 20px;
+    padding: 12px;
+    overflow: hidden;
+}

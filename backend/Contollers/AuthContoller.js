@@ -1,8 +1,8 @@
 const User = require("../models/User");
 const RefreshToken = require("../models/RefreshToken");
-const { generateTokens } = require("../utils/tokenservice");
-const { handlerefreshToken } = require("../utils/refreshTokenService");
-const { setCookie } = require("../utils/cookieService");
+const { generateTokens } = require("../services/tokenservice");
+const { handlerefreshToken } = require("../services/refreshTokenService");
+const { setCookie } = require("../services/cookieService");
 const jwt = require("jsonwebtoken");
 
 // register controller
@@ -36,7 +36,6 @@ module.exports.Register = async (req, res) => {
                 id: user._id,
                 username: user.username,
                 email: user.email,
-                role: user.role
             }
         })
     } catch (error) {
@@ -68,9 +67,10 @@ module.exports.Login = async (req, res) => {
 
         const { accessToken, refreshToken } = generateTokens(user._id);
 
-        await handlerefreshToken(user._id, refreshToken)
+        await handlerefreshToken(user._id, refreshToken);
 
-        setCookie(res, accessToken, refreshToken)
+        setCookie(res, accessToken, refreshToken);
+        
         return res.status(200).json({
             message: "Login SuccessFully",
             user: {
@@ -92,7 +92,7 @@ module.exports.RefreshToken = async (req, res) => {
         const rtoken = req.cookies.refreshToken;
 
         if (!rtoken) {
-            return res.status(401).json({ message: "Session Expired" })
+            return res.status(401).json({ message: "Session Expired please Login again" })
         }
 
         let decoded;
@@ -124,7 +124,7 @@ module.exports.RefreshToken = async (req, res) => {
 
         return res.status(200).json({ status: "Success", message: "Tokens refreshed" });
     } catch (error) {
-        return res.status(500).json({ message: "Internal serveer error" })
+        return res.status(500).json({ message: "Internal server error" })
     }
 }
 
@@ -137,6 +137,7 @@ module.exports.Logout = async (req, res) => {
         if (rtoken) {
             await RefreshToken.findOneAndDelete({ token: rtoken })
         }
+        
         res.clearCookie("accessToken", {
             httpOnly: true,
             secure: process.env.NODE_ENV === "production",
@@ -151,6 +152,6 @@ module.exports.Logout = async (req, res) => {
 
         res.status(200).json({ message: "Logout SuccessFully" })
     } catch (error) {
-        return res.status(500).json({ message: "Logout error", error: error.message })
+        return res.status(500).json({ message: "Logout Failed", error: error.message })
     }
 }

@@ -1,0 +1,110 @@
+/* ServerError.css */
+
+.server-error-container{
+    width:100%;
+    min-height:100vh;
+    background:var(--bg-color);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.server-error-card{
+    width:100%;
+    max-width:500px;
+    background:var(--surface-color);
+    border-radius:18px;
+    padding:50px 35px;
+    text-align:center;
+    border:1px solid var(--border-color);
+    box-shadow:var(--shadow-subtle);
+}
+
+.error-icon{
+    width:85px;
+    height:85px;
+    margin:0 auto 25px;
+    border-radius:50%;
+    background:#ffe8ea;
+    color:var(--brand-color);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:42px;
+}
+
+.server-error-card h1{
+    font-size:72px;
+    font-weight:700;
+    font-family:var(--font-heading);
+    color:var(--primary-color);
+    line-height:1;
+    margin-bottom:10px;
+}
+
+.server-error-card h2{
+    font-size:28px;
+    font-weight:600;
+    font-family:var(--font-heading);
+    color:var(--text-main);
+    margin-bottom:14px;
+}
+
+.server-error-card p{
+    font-size:15px;
+    line-height:1.7;
+    color:var(--text-muted);
+    font-family:var(--font-main);
+    margin-bottom:32px;
+}
+
+.retry-btn{
+    border:none;
+    outline:none;
+    background:var(--primary-color);
+    color:#fff;
+    padding:14px 24px;
+    border-radius:var(--radius-md);
+    cursor:pointer;
+    font-size:15px;
+    font-weight:500;
+    font-family:var(--font-main);
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    transition:var(--transition);
+}
+
+.retry-btn i{
+    font-size:18px;
+}
+
+.retry-btn:hover{
+    background:var(--brand-color);
+    transform:translateY(-2px);
+}
+
+@media(max-width:600px){
+
+    .server-error-card{
+        padding:40px 22px;
+    }
+
+    .server-error-card h1{
+        font-size:58px;
+    }
+
+    .server-error-card h2{
+        font-size:22px;
+    }
+
+    .server-error-card p{
+        font-size:14px;
+    }
+
+    .retry-btn{
+        width:100%;
+        justify-content:center;
+    }
+}

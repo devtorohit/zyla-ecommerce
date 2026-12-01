@@ -18,8 +18,8 @@ Zyla is a robust, full-featured e-commerce application built using the **MERN st
 
 1. **Clone the repository**:
    ```bash
-   git clone https://github.com/devtorohit/zyla-ecommerce.git
-
+   git clone [https://github.com/devtorohit/zyla-ecommerce.git](https://github.com/devtorohit/zyla-ecommerce.git)
+   ```
 2. **Install Dependencies**:
 cd backend && npm install
 cd frontend && npm install

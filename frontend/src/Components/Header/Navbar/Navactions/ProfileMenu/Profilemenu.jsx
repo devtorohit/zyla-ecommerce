@@ -1,17 +1,15 @@
 import React, { useState } from 'react'
 import "./Profilemenu.css";
 import { useAuth } from "../../../../../Context/AuthContext";
-import { useNavigate } from 'react-router-dom';
 
 const Profilemenu = ({ user }) => {
+  let [isopen, setisopen] = useState(false);
   const { Logout } = useAuth();
-  const navigate = useNavigate();
 
   const handleLogout = async () => {
     await Logout();
-    navigate('/auth/login')
   }
-  let [isopen, setisopen] = useState(false)
+  
   return (
     <div className='profile-container' onClick={() => setisopen(!isopen)}>
       <div className="profile-trigger">
